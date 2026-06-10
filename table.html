@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A4 DreamsGuider Fee Receipts</title>
+<style>
+  /* A4 Page Setup */
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+  }
+  .a4-page {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    box-sizing: border-box;
+    padding: 10mm; /* Margin around the edges of the A4 paper */
+    gap: 10mm; /* Space between receipts */
+  }
+
+  /* Receipt Styling */
+  .receipt-container {
+    font-family: Arial, sans-serif;
+    color: #333;
+    border: 3px solid #8bd1ed;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .logo {
+    font-size: 16px;
+    font-weight: bold;
+    color: #21a3db;
+  }
+  .logo span {
+    font-size: 8px;
+    color: #000;
+    display: block;
+    margin-top: 2px;
+  }
+  .receipt-meta {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .row {
+    margin-bottom: 6px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+  }
+  .dotted-line {
+    flex-grow: 1;
+    border-bottom: 1px dashed #666;
+    margin-left: 5px;
+  }
+  .mobile-boxes {
+    display: flex;
+    margin-left: 5px;
+  }
+  .mobile-boxes div {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #333;
+    margin-right: 2px;
+  }
+  .fee-section {
+    margin-top: 10px;
+    width: 70%;
+  }
+  .fee-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .fee-box {
+    width: 90px;
+    height: 14px;
+    border: 1px solid #333;
+  }
+  .payment-mode {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #21a3db;
+  }
+  .payment-options {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #333;
+    margin-top: 5px;
+  }
+  .checkbox {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #333;
+    margin: 0 10px 0 5px;
+  }
+  .sign-area {
+    margin-left: auto;
+    text-align: right;
+  }
+  .footer {
+    background-color: #8bd1ed;
+    color: #000;
+    text-align: center;
+    font-size: 8px;
+    padding: 4px;
+    margin: 10px -10px -10px -10px;
+  }
+
+  /* Print Settings */
+  @media print {
+    body { background-color: white; }
+    .a4-page {
+      padding: 5mm;
+      box-shadow: none;
+      width: 100%;
+      height: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="a4-page">
+  <script>
+    const receiptHTML = `
+      <div class="receipt-container">
+        <div class="header">
+          <div class="logo">
+            DREAMSGUIDER.COM
+            <span>SOFTWARE | EDUCATION | ADVERTISING</span>
+          </div>
+          <div class="receipt-meta">
+            Receipt No _______<br>
+            Date ___________
+          </div>
+        </div>
+        <div class="row">Student Name <div class="dotted-line"></div></div>
+        <div class="row">Course Name <div class="dotted-line"></div></div>
+        <div class="row">College Name <div class="dotted-line"></div></div>
+        <div class="row">
+          Mobile No 
+          <div class="mobile-boxes">
+            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          </div>
+        </div>
+        <div class="fee-section">
+          <div class="fee-row">Total Fee <div class="fee-box"></div></div>
+          <div class="fee-row">Previous Fees Paid <div class="fee-box"></div></div>
+          <div class="fee-row"><strong>Fee Paid Today</strong> <div class="fee-box"></div></div>
+          <div class="fee-row">Fees Remaining <div class="fee-box"></div></div>
+        </div>
+        <div class="payment-mode">PAYMENT MODE</div>
+        <div class="payment-options">
+          Cash <div class="checkbox"></div>
+          Online <div class="checkbox"></div>
+          <div class="sign-area">sign ___________</div>
+        </div>
+        <div class="footer">
+          DreamsGuider.com Office, 1st Floor, B G Vikhe Patil Plaza, Loni, Maharashtra, India 413712<br>
+          www.dreamsguider.com | +91 9373346490
+        </div>
+      </div>
+    `;
+    
+    // Automatically output the receipt 6 times
+    for(let i=0; i<6; i++) {
+      document.write(receiptHTML);
+    }
+  </script>
+</div>
+
+</body>
+</html>
